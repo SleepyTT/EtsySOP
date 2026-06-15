@@ -1,0 +1,32 @@
+{
+  "title": "Bird and Cherry Blossom Photography Print | Semi-Gloss Vertical Wall Art, Fine Art Gift, Nature Photography Wall Decor, Birds Photo Gift",
+  "description": "100% Original Design!\n✦ Spring's Quiet Visitor — Fine Art Photography Print\n\n(此处放 skill 生成的完整描述，注意换行用 \\n)",
+  "tags": [
+    "cherry blossom print",
+    "nature photo print",
+    "vertical art print",
+    "spring wall decor",
+    "botanical bird print",
+    "fine art photography",
+    "vertical wall art",
+    "bird lover gift",
+    "semi gloss print",
+    "house warming gift",
+    "floral bird decor",
+    "nature lover gift",
+    "fine art wall decor"
+  ],
+  "format": "portrait",
+  "image": "/path/to/artwork.jpg",
+  "prices": {
+    "5x7": 14.99,
+    "8x10": 19.99,
+    "11x14": 27.99,
+    "12x16": 31.99,
+    "12x18": 33.99,
+    "16x20": 41.99,
+    "18x24": 49.99,
+    "20x30": 59.99,
+    "24x36": 74.99
+  }
+}

@@ -1,0 +1,23 @@
+# Secrets and local credentials
+printify/.env
+.env
+.env.*
+
+# Shop-specific Printify config (use config.example.json as template)
+printify/config.json
+
+# Local IDE / agent settings
+.claude/settings.local.json
+
+# Generated listing files with local image paths
+printify/listing_*.json
+!printify/listing.example.json
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

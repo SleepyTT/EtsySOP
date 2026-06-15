@@ -1,0 +1,51 @@
+{
+  "shop_id": 0,
+  "free_shipping": true,
+  "formats": {
+    "portrait": {
+      "blueprint_id": 0,
+      "print_provider_id": 0,
+      "paper": "Semi Glossy",
+      "size_variant_map": {
+        "5x7": 0,
+        "8x10": 0,
+        "11x14": 0,
+        "12x16": 0,
+        "12x18": 0,
+        "16x20": 0,
+        "18x24": 0,
+        "20x30": 0,
+        "24x36": 0
+      }
+    },
+    "landscape": {
+      "blueprint_id": 0,
+      "print_provider_id": 0,
+      "paper": "Semi Glossy",
+      "size_variant_map": {
+        "7x5": 0,
+        "10x8": 0,
+        "14x11": 0,
+        "16x12": 0,
+        "18x12": 0,
+        "20x16": 0,
+        "24x18": 0,
+        "30x20": 0,
+        "36x24": 0
+      }
+    },
+    "square": {
+      "blueprint_id": 0,
+      "print_provider_id": 0,
+      "paper": "Satin",
+      "size_variant_map": {
+        "8x8": 0,
+        "11x11": 0,
+        "12x12": 0,
+        "16x16": 0,
+        "20x20": 0,
+        "30x30": 0
+      }
+    }
+  }
+}
