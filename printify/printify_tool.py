@@ -244,6 +244,10 @@ def cmd_create(listing_path, publish=False, publish_active=False):
 
 
 def do_publish(shop_id, product_id, hide_in_store=True):
+    if hide_in_store:
+        # publish.json 里的 visible:false 单独使用不可靠；须先 PUT 设置产品 visible。
+        api("PUT", f"/shops/{shop_id}/products/{product_id}.json", {"visible": False})
+
     body = {
         "title": True,
         "description": True,
@@ -256,9 +260,20 @@ def do_publish(shop_id, product_id, hide_in_store=True):
     if hide_in_store:
         body["visible"] = False
     api("POST", f"/shops/{shop_id}/products/{product_id}/publish.json", body)
+
+    product = api("GET", f"/shops/{shop_id}/products/{product_id}.json")
+    visible = product.get("visible")
+    if hide_in_store and visible is not False:
+        sys.exit(
+            f"警告: 已请求 Hide in Store，但 product {product_id} 的 visible={visible}。\n"
+            "请暂时不要在 Etsy 上正式发布，并检查 Printify 后台。"
+        )
+
     mode = "Etsy 草稿 (Hide in Store)" if hide_in_store else "Etsy Active 上架"
-    print(f"已发布 product {product_id} 到已连接的销售渠道 — {mode}。")
+    print(f"已发布 product {product_id} 到已连接的销售渠道 — {mode} (visible={visible})。")
     print("注意: Style 和 Room 属性需要去 Etsy 后台手动补充。")
+    if hide_in_store:
+        print("提示: 请到 Etsy → Drafts 确认 listing 在草稿区，而非 Active。")
 
 
 def cmd_publish(product_id, publish_active=False):

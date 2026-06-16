@@ -67,6 +67,7 @@ listing JSON 里用 `"format"` 字段选方向（不写默认 portrait）：
 
 - **Style / Room 属性**（Contemporary、Bedroom 等）是 Etsy 侧的 listing 属性，
   Printify API 不支持，发布后需要去 Etsy 后台手动勾选。
-- 默认 `--publish` 会在 API 请求里带上 `visible: false`（等同 Printify UI 的 Hide in Store），
-  推送到 Etsy Drafts。只有显式加 `--active` 才会直接 Active 上架。
+- 默认 `--publish` 会先 `PUT visible: false` 再发布（等同 Printify UI 的 Hide in Store），
+  推送到 Etsy Drafts。仅传 `publish.json` 里的 `visible: false` 不可靠，必须两步都做。
+  只有显式加 `--active` 才会直接 Active 上架。
 - API 速率限制：发布 200 次/30 分钟，日常使用不会触及。
