@@ -37,13 +37,30 @@ Produce all five components below. Display them in a clean interactive widget wi
 
 **Rules:**
 - Max 140 characters
+- Prefer a natural 70–95 character title; do not fill the 140-character limit just because space is available
 - Most important keywords in first 40 characters (shown in search results)
 - Use "and" not "&" (ampersand may not index correctly)
-- Format: `[Subject] Photography Print | [Style] [Format] Wall Art, [Use case], [Secondary keyword], [Gift keyword]`
-- Include: subject, medium (Photography Print), format (Square / Vertical / etc.), style (Fine Art / Matte), and at least one gift keyword
+- Preferred format: `[Specific subject] Print | [Medium/style phrase], [Primary decor/search phrase]`
+- Use one short separator (`|`) and one comma section at most; avoid long chained keyword lists
+- Put the exact subject first, then the strongest medium/style phrase, then one decor/search phrase
+- Gift keywords are optional; include one only when it sounds natural and fits the artwork
+- Do not force paper/finish words, size/orientation words, or "Fine Art" into the title unless they add real buyer value
+- Do not use misleading names for visual resemblance. If a photo only looks like an eclipse, sun, sky, mountain, or flower but is not actually that subject, describe the visual truth instead (e.g. "Abstract Orange Circle Print" rather than "Solar Eclipse Print")
+- Avoid repeating generic words such as "poster", "wall art", "decor", "gift", "fine art", or "photography" more than needed
+- Titles should feel like something a buyer would click, not a full tag list
 
 **Example:**
-> Bird and Cherry Blossom Photography Print | Semi-Gloss Vertical Wall Art, Fine Art Gift, Nature Photography Wall Decor, Birds Photo Gift
+> Sparrow Cherry Blossom Print | Sakura Bird Photography, Spring Wall Art
+
+**Good title patterns:**
+- Mount Fuji Cherry Blossom Print | Spring Sakura Japan Photography Wall Art
+- Japanese Zen Garden Print | Moss Pond Photography, Green Wall Art
+- Abstract Orange Circle Print | Minimal Light Photography, Warm Modern Wall Art
+
+**Avoid:**
+- Titles that run close to 140 characters with many comma-separated SEO phrases
+- Titles that imply an inaccurate subject because it might search better
+- Template-heavy endings like "Fine Art Gift, Nature Photography Wall Decor, Photo Gift" on every listing
 
 ---
 
@@ -114,6 +131,9 @@ If the print does gather any dust, you may wipe it off gently with a clean, dry 
 - Mix: subject tags + style tags + format tags + gift tags + room tags
 - Do NOT use tags that mislead about the subject (e.g. "japanese print" for a photo that isn't specifically Japanese)
 - Avoid tags that are near-identical to each other (e.g. "square art print" + "square photo print" = wasted slot)
+- Prefer specific long-tail tags over repeating broad shop-wide tags on every listing
+- Use "housewarming gift" instead of "house warming gift" when an occasion gift tag is appropriate
+- Do not overuse the same generic tags across the whole shop (e.g. "fine art photography", "nature lover gift", "fine art wall decor"); keep them only when they are among the strongest search intents for that piece
 
 **Tag slot strategy:**
 | Slot | Type | Example |
@@ -127,10 +147,12 @@ If the print does gather any dust, you may wipe it off gently with a clean, dry 
 | 7 | Format variant | square wall art |
 | 8 | Gift use | bird lover gift |
 | 9 | Paper/finish | semi gloss print |
-| 10 | Occasion gift | house warming gift |
+| 10 | Occasion gift | housewarming gift |
 | 11 | Style/decor combo | floral bird decor |
 | 12 | Broad gift | nature lover gift |
 | 13 | Broad style | fine art wall decor |
+
+Treat this table as a starting mix, not a rigid template. Replace weak generic slots with more specific subject, place, color, mood, or decor terms when those are more accurate.
 
 ---
 

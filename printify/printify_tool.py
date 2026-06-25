@@ -12,6 +12,7 @@
   python3 printify_tool.py create <listing.json> --publish --active       # 创建并直接 Active 上架
   python3 printify_tool.py publish <product_id>                           # 发布到 Etsy 草稿 (Hide in Store)
   python3 printify_tool.py publish <product_id> --active                  # 直接 Active 上架
+  python3 printify_tool.py sync-tags <product_id> <listing.json>          # 补写 tags 并同步到 Etsy
 
 API token 读取顺序: 环境变量 PRINTIFY_API_TOKEN > 本目录下 .env 文件。
 """
@@ -172,6 +173,29 @@ def upload_image(image):
     return result["id"]
 
 
+def validate_tags(tags):
+    if len(tags) > 13:
+        sys.exit(f"错误: 标签超过 13 个 ({len(tags)})")
+    too_long = [t for t in tags if len(t) > 20]
+    if too_long:
+        sys.exit(f"错误: 以下标签超过 20 字符: {too_long}")
+
+
+def ensure_product_tags(shop_id, product_id, tags):
+    """Printify POST create 有时不会保存 tags；发布前必须 PUT 确认。"""
+    validate_tags(tags)
+    product = api("GET", f"/shops/{shop_id}/products/{product_id}.json")
+    current = product.get("tags") or []
+    if current != tags:
+        product = api("PUT", f"/shops/{shop_id}/products/{product_id}.json", {"tags": tags})
+        saved = product.get("tags") or []
+        if saved != tags:
+            sys.exit(f"错误: Printify 未能保存 tags，当前: {saved}")
+        print(f"  Tags 已写入 Printify ({len(tags)} 个)")
+    else:
+        print(f"  Tags 已在 Printify 中 ({len(tags)} 个)")
+
+
 def cmd_create(listing_path, publish=False, publish_active=False):
     cfg = load_config()
     with open(listing_path) as f:
@@ -186,11 +210,7 @@ def cmd_create(listing_path, publish=False, publish_active=False):
     fmt_cfg = cfg["formats"][fmt]
     if len(listing["title"]) > 140:
         sys.exit(f"错误: 标题超过 140 字符 ({len(listing['title'])})")
-    if len(listing["tags"]) > 13:
-        sys.exit(f"错误: 标签超过 13 个 ({len(listing['tags'])})")
-    too_long = [t for t in listing["tags"] if len(t) > 20]
-    if too_long:
-        sys.exit(f"错误: 以下标签超过 20 字符: {too_long}")
+    validate_tags(listing["tags"])
 
     size_map = fmt_cfg["size_variant_map"]
     unknown = [s for s in listing["prices"] if s not in size_map]
@@ -237,10 +257,12 @@ def cmd_create(listing_path, publish=False, publish_active=False):
     print(f"  启用尺寸: {len(variants)} 个")
 
     if publish:
+        ensure_product_tags(cfg["shop_id"], product["id"], listing["tags"])
         do_publish(cfg["shop_id"], product["id"], hide_in_store=not publish_active)
     else:
         print("提示: 当前只是 Printify 草稿，未推送到 Etsy。")
         print(f"发布到 Etsy 草稿: python3 printify_tool.py publish {product['id']}")
+        print(f"写入 tags: python3 printify_tool.py sync-tags {product['id']} {listing_path}")
 
 
 def do_publish(shop_id, product_id, hide_in_store=True):
@@ -281,6 +303,29 @@ def cmd_publish(product_id, publish_active=False):
     do_publish(cfg["shop_id"], product_id, hide_in_store=not publish_active)
 
 
+def cmd_sync_tags(product_id, listing_path, hide_in_store=True):
+    cfg = load_config()
+    with open(listing_path) as f:
+        listing = json.load(f)
+    if "tags" not in listing:
+        sys.exit("错误: listing 文件缺少字段 'tags'")
+    ensure_product_tags(cfg["shop_id"], product_id, listing["tags"])
+
+    body = {
+        "title": False,
+        "description": False,
+        "images": False,
+        "variants": False,
+        "tags": True,
+        "keyFeatures": False,
+        "shipping_template": False,
+    }
+    if hide_in_store:
+        body["visible"] = False
+    api("POST", f"/shops/{cfg['shop_id']}/products/{product_id}/publish.json", body)
+    print(f"Tags 已同步到 Etsy ({len(listing['tags'])} 个)。")
+
+
 # ---------- 入口 ----------
 
 def main():
@@ -305,6 +350,12 @@ def main():
         )
     elif cmd == "publish" and rest:
         cmd_publish(rest[0], publish_active="--active" in rest)
+    elif cmd == "sync-tags" and len(rest) >= 2:
+        cmd_sync_tags(
+            rest[0],
+            rest[1],
+            hide_in_store="--active" not in rest,
+        )
     else:
         print(__doc__)
         sys.exit(1)
